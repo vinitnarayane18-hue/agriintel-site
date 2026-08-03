@@ -84,7 +84,7 @@ export default function X402Dev() {
           ))}
         </div>
 
-        <div className="grid md:grid-cols-2 gap-10">
+        <div className="grid md:grid-cols-2 gap-10 mb-14">
           {/* endpoints */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -113,7 +113,7 @@ export default function X402Dev() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="bg-soil-2 border border-ivory/10 rounded-2xl p-6 font-mono text-xs leading-relaxed"
+            className="bg-soil-2 border border-ivory/10 rounded-2xl p-6 font-mono text-xs leading-relaxed flex flex-col justify-center"
           >
             <div className="text-ivory-soft/60 mb-2">POST agriintellect.site/weather-risk</div>
             <div className="text-rust mb-3">← 402 Payment Required</div>
@@ -129,6 +129,65 @@ export default function X402Dev() {
             </div>
           </motion.div>
         </div>
+
+        {/* Developer Implementation Code Block */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          <h3 className="font-mono text-xs tracking-widest uppercase text-ivory-soft mb-4">
+            Example Implementation (TypeScript)
+          </h3>
+          <div className="bg-soil-2 border border-ivory/10 rounded-2xl p-6 overflow-x-auto">
+            <pre className="font-mono text-xs text-wheat-bright leading-relaxed">
+              <code>
+{`// agri-client.ts
+// Requires standard Algorand wallet providers (e.g., Pera Wallet or Defly)
+export async function agriFetch(url: string, options: RequestInit = {}, walletSigner: any) {
+  // Step 1: Make the initial request normally
+  let response = await fetch(url, options);
+  
+  // Step 2: Intercept the x402 Payment Required response
+  if (response.status === 402) {
+    const paymentHeader = response.headers.get('PAYMENT-REQUIRED');
+    
+    if (paymentHeader) {
+      console.log("Payment required. Decoding x402 instructions...");
+      
+      // Decode the base64 x402 instructions from the server
+      const instructions = JSON.parse(atob(paymentHeader));
+      
+      // Extract what the Algorand server wants (Amount, Asset ID, Recipient)
+      const amount = instructions.accepts[0].amount; 
+      const recipient = instructions.accepts[0].address;
+      
+      console.log(\`Please approve the payment of \${amount} atomic USDC...\`);
+      
+      // Step 3: Trigger the user's frontend wallet to sign the transaction
+      const signedTxn = await walletSigner.signUSDCTransfer(recipient, amount);
+      const txId = await walletSigner.broadcast(signedTxn);
+      
+      // Step 4: Retry the exact same HTTP request, but include the Payment Signature!
+      const retryOptions = {
+        ...options,
+        headers: {
+          ...options.headers,
+          'PAYMENT-SIGNATURE': btoa(JSON.stringify({ txId: txId }))
+        }
+      };
+      
+      console.log("Payment sent! Fetching premium agricultural data...");
+      response = await fetch(url, retryOptions);
+    }
+  }
+  return response;
+}`}
+              </code>
+            </pre>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
