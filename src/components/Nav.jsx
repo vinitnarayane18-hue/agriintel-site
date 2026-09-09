@@ -28,7 +28,7 @@ export default function Nav() {
             </a>
           ))}
           <a
-            href="https://wa.me/82750 03280"
+            href="https://wa.me/+91 8275003280"
             target="_blank"
             rel="noopener"
             className="px-5 py-2.5 rounded-full bg-wheat text-soil font-semibold text-sm hover:shadow-lg hover:shadow-wheat/30 hover:-translate-y-0.5 transition-all"
