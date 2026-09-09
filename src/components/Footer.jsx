@@ -20,7 +20,7 @@ export default function Footer() {
             <a href="#privacy" className="hover:text-wheat-bright transition-colors">Privacy Policy</a>
             <a href="#terms" className="hover:text-wheat-bright transition-colors">Terms & Conditions</a>
             <a href="#refund" className="hover:text-wheat-bright transition-colors">Refund Policy</a>
-            <a href="https://wa.me/82750 03280" target="_blank" rel="noopener" className="hover:text-wheat-bright transition-colors">WhatsApp</a>
+            <a href="https://wa.me/+91 8275003280" target="_blank" rel="noopener" className="hover:text-wheat-bright transition-colors">WhatsApp</a>
           </div>
         </div>
         <div className="mt-10 pt-6 border-t border-ivory/10 flex flex-wrap justify-between gap-2 text-xs text-ivory-soft/70">
