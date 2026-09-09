@@ -54,7 +54,7 @@ export default function Nav() {
               {l.label}
             </a>
           ))}
-          <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener" className="text-wheat-bright font-semibold">
+          <a href="https://wa.me/918275003280" target="_blank" rel="noopener" className="text-wheat-bright font-semibold">
             Chat on WhatsApp →
           </a>
         </motion.nav>
